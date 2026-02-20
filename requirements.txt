@@ -1,0 +1,7 @@
+typer
+pdfminer.six
+python-docx
+openpyxl
+pytest
+chardet
+pyyaml
