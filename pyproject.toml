@@ -1,0 +1,40 @@
+[project]
+name = "promptgen"
+version = "0.1.0"
+description = "Prompt Generator CLI and library"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "typer",
+  "pdfminer.six",
+  "python-docx",
+  "openpyxl",
+  "pytest",
+  "chardet",
+  "pyyaml",
+]
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project.authors]
+name = "Prompt Generator Maintainer"
+
+[project.urls]
+"Homepage" = "https://example.com"
+
+[project.scripts]
+promptgen = "promptgen.cli:main"
+
+[tool.black]
+line-length = 88
+target-version = ['py311']
+
+[tool.isort]
+profile = 'black'
+
+[tool.ruff]
+line-length = 88
+target-version = 'py311'
+extend-select = ['E', 'F', 'W']

@@ -37,11 +37,16 @@ As a user, I want to select one or more local files, folders, or provide wildcar
 
 ### Functional Requirements
 
-- **FR-001**: The system MUST allow users to select one or more local files, one or more folders, or provide wildcard patterns (glob-style) as data sources. Supported file types are PDF, Excel (.xlsx), Word (.docx), and plain text (.txt).
- - **FR-001a**: The system MUST support standard glob-style wildcard patterns (e.g., `*.pdf`, `reports/*.xlsx`, `**/*.docx`) and expand them when scanning for files.
+- **FR-001**: The system MUST allow users to select one or more local files, one or more folders, or provide wildcard patterns (glob-style) as data sources. Supported file types are PDF, Excel (.xlsx), Word (.docx), and plain text (.txt). The system MUST support standard glob-style wildcard patterns (for example `*.pdf`, `reports/*.xlsx`, `**/*.docx`) and expand them when scanning for files.
+ - **FR-001**: The system MUST allow users to select one or more local files, one or more folders, or provide wildcard patterns (glob-style) as data sources. Supported file types are PDF, Excel (.xlsx), Word (.docx), and plain text (.txt). The system MUST support standard glob-style wildcard patterns (for example `*.pdf`, `reports/*.xlsx`, `**/*.docx`) and expand them when scanning for files. Clarification: `**` semantics should be supported for recursive glob expansion when `--recursive` is specified; explicit folder inputs should be scanned recursively when `--recursive` is provided.
 - **FR-002**: The system MUST generate a prompt template in markdown format.
 - **FR-003**: The system MUST store the generated markdown files in a user-configurable directory on the local filesystem.
 - **FR-004**: The system MUST handle errors gracefully (e.g., file not found, permission denied) and provide informative messages to the user.
+
+### Clarifications & Duplicates
+
+- The spec previously duplicated behavior around recursive scanning in multiple acceptance criteria; this document consolidates that behavior under `FR-001` and the `Usage/Flags` section.  
+- Glob expansion is done using the builtin `glob` module with `recursive=True` when `--recursive` or `**` patterns are present.
 
 ### Key Entities *(include if feature involves data)*
 
@@ -52,6 +57,6 @@ As a user, I want to select one or more local files, folders, or provide wildcar
 
 ### Measurable Outcomes
 
-- **SC-001**: A user can generate a prompt template from a local file in under 30 seconds.
+- **SC-001**: Average generation time per document is under 5 seconds; worst-case end-to-end (large folder scans) completes within 30 seconds for typical datasets on a modern laptop.
 - **SC-002**: The generated prompt templates must be valid markdown files.
 

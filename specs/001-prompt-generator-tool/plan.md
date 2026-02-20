@@ -15,7 +15,7 @@ Create a small Python CLI tool that generates reusable prompt templates (markdow
 **Testing**: `pytest` for unit and integration tests.  
 **Target Platform**: macOS and Linux (desktop).  
 **Project Type**: Single CLI utility + small library (reusable functions).  
-**Performance Goals**: Generate templates for an average document in < 5s; full folder scans complete within 30s for typical sets (subject to I/O).  
+**Performance Goals**: Average generation time per document should be < 5s; worst-case end-to-end (full folder scans for typical sets) should complete within 30s (subject to I/O). Benchmarks: a `scripts/benchmark.py` helper and `tests/perf/test_benchmark.py` exist to validate basic performance characteristics; consider expanding perf tests for larger datasets.
 **Constraints**: Max local file size 10MB (initial). Memory and CPU usage should remain modest; avoid loading many large files simultaneously.  
 **Scale/Scope**: Single-user, local-first tool (no server component in V1).
 

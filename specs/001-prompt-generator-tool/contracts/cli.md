@@ -1,3 +1,48 @@
+---
+title: CLI Contract — Exit Codes and Messages
+---
+
+# CLI Contract: `promptgen` exit codes and error messages
+
+This file defines canonical exit codes, error types, and message formats the CLI must produce. Tests should assert both exit code and presence of the message substring.
+
+## Exit codes
+
+- `0` — Success: All requested files were processed (or processed/skipped with non-fatal warnings when `--dry-run` is used).
+- `1` — General error: Unexpected failure. CLI should print a short error message and a hint to run with `-v`/`--verbose` for debugging.
+- `2` — File not found: A provided input path (file or folder) does not exist. Message: `ERROR: path not found: <path>`
+- `3` — Permission denied: The process lacked permissions to read an input file or write to the output directory. Message: `ERROR: permission denied: <path>`
+- `4` — Unsupported file format: Input file's extension is not one of the supported types. Message: `ERROR: unsupported file type: <path>`
+- `5` — Oversize file: Input file exceeds configured `--max-size` in bytes. Message: `ERROR: file too large (> <max-size> bytes): <path>`
+
+## Message guidelines
+
+- Errors must be prefixed with `ERROR:` and warnings with `WARNING:`.
+- Messages should include the offending `path` where applicable and a short human-readable reason.
+- For multi-file runs, the CLI should aggregate non-fatal warnings and still exit `0` unless a fatal error occurs.
+
+## Examples
+
+- File missing:
+
+  ```text
+  ERROR: path not found: reports/2024/summary.pdf
+  ```
+
+- Unsupported type:
+
+  ```text
+  ERROR: unsupported file type: bin/installer.exe
+  ```
+
+## Tests to add
+
+- Assert `parse_args` rejects invalid `--max-size` values and returns exit code `1` with message.
+- Unit tests for `io.py` and `cli.py` to simulate permission errors, missing files, and oversize files and assert the proper exit code and message text.
+
+## Notes
+
+- Keep the error codes stable; bumping codes requires explicit change in this contract and tests adjustments.
 # CLI Contract: Prompt Generator Tool
 
 Command: `promptgen generate`

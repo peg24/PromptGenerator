@@ -1,9 +1,13 @@
 from pathlib import Path
 from . import ParsedDocument
-from openpyxl import load_workbook
 
 
 def parse_xlsx_file(path: Path) -> ParsedDocument:
+    try:
+        from openpyxl import load_workbook
+    except Exception:
+        return ParsedDocument(path=path, text="", summary="", metadata={"error": "openpyxl not installed"})
+
     wb = load_workbook(filename=path, read_only=True, data_only=True)
     parts = []
     for sheet in wb.sheetnames:

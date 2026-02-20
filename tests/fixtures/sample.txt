@@ -1,0 +1,4 @@
+Sample document
+
+This is a short sample text file for benchmarking the prompt generator.
+It contains a few sentences to allow summary extraction and prompt generation.
